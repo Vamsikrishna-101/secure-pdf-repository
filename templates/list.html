@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><h3>Upload a PDF</h3>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Upload</button></form></div>
+<form method="get"><input name="q" value="{{ query }}" placeholder="Search titles"> <button>Search</button></form>
+{% for doc in documents %}
+<div class="card"><strong>{{ doc.title }}</strong> · {{ doc.uploaded_at|date:"d M Y" }}<br>
+<a href="{% url 'view' doc.pk %}">View</a> · <a href="{% url 'download' doc.pk %}">Download</a><br>
+<form method="post" action="{% url 'rename' doc.pk %}">{% csrf_token %}<input name="title" value="{{ doc.title }}" required> <button>Rename</button></form>
+<form method="post" action="{% url 'delete' doc.pk %}" onsubmit="return confirm('Delete this file?')">{% csrf_token %}<button class="danger">Delete</button></form>
+</div>
+{% empty %}<p>No documents found.</p>{% endfor %}
+{% endblock %}

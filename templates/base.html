@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure PDF Repository</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f6fb;color:#1c2333;max-width:760px;margin:32px auto;padding:0 16px}
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px #0001}
+header{display:flex;justify-content:space-between;align-items:center}
+input{padding:8px;border:1px solid #ccd;border-radius:8px}
+button{padding:8px 14px;border:0;border-radius:8px;background:#3b5bdb;color:#fff;cursor:pointer}
+button.danger{background:#c92a2a}form{display:inline}
+</style></head><body>
+<header><h2>🔐 Secure PDF Repository</h2>
+{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>{% endif %}</header>
+{% block content %}{% endblock %}
+</body></html>

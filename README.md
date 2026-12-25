@@ -28,3 +28,6 @@ python manage.py test
 ```
 
 This setup is for local use. A deployment would need `DJANGO_DEBUG=0`, a fixed `DJANGO_SECRET_KEY`, HTTPS and a production server.
+
+## Quick start on Windows
+Double-click `run.bat`.

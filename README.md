@@ -1,5 +1,7 @@
 # 🔐 Secure PDF Repository
 
+![Tests](https://github.com/Vamsikrishna-101/secure-pdf-repository/actions/workflows/tests.yml/badge.svg)
+
 A Django app where each user uploads and manages their own private PDF files.
 
 ![Screenshot](docs/screenshot.png)
